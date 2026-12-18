@@ -1,0 +1,104 @@
+{% extends 'maintemplate.html' %} 
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style_index.css' %}">
+{% endblock  %}
+{% block main_content %}
+<section class="bg-color">
+  <div class="main-content">
+    <section class="top-wrap">
+      <div class="top-wrap-pic">
+        <img src="/media/images/emarat.svg" alt="باغ فردوس" />
+      </div>
+    </section>
+  </div>
+
+  <section class="btn-sale">
+    <div class="main-content">
+        <a href="{% url 'workshop_list' %}" class="btn-dark">ثبت نام کارگاه</a>
+        <a href="{% url 'ticket_list' %}" class="btn-light">خرید بلیط</a>
+    </div>
+  </section>
+  <section class="services">
+    <div class="main-content">
+      <div class="title-box">
+        <span>خدمات ما</span>
+      </div>
+      <div class="item">
+        <div class="pos-item"></div>
+        <img src="/media/images/maghle.svg" alt="مقاله" />
+        <h4>مقالات و پژوهش‌ها</h4>
+        <p>دسترسی به مقالات آموزشی، علمی و پژوهشی درباره باغ فردوس، سینما و تاریخ فرهنگ ایران.</p>
+      </div>
+      <div class="item">
+        <div class="pos-item"></div>
+        <img src="/media/images/kargah.svg" alt="کارگاه هنری" />
+        <h4>کارگاه‌ها و رویدادها</h4>
+        <p>آشنایی و ثبت‌نام در کارگاه‌های در حال برگزاری، برگزارشده و رویدادهای فرهنگی باغ فردوس.</p>
+      </div>
+      <div class="item">
+        <div class="pos-item"></div>
+        <img src="/media/images/khaterat.svg" alt="خاطرات باغ فردوس" />
+        <h4>ثبت و خواندن خاطرات</h4>
+        <p>روایت تجربه بازدید خود از باغ فردوس را ثبت کنید و خاطرات دیگران را بخوانید.</p>
+      </div>
+      <div class="item">
+        <div class="pos-item"></div>
+        <img src="/media/images/gallery.svg" alt="گالری باغ فردوس" />
+        <h4>گالری و معرفی مکان‌ها</h4>
+        <p>مشاهده تصاویر باغ و عمارت، آشنایی با جزئیات مکانی و راهنمای بازدید از مجموعه.</p>
+      </div>
+    </div>
+  </section>
+</section>
+<section class="index-contact">
+  <div class="main-content">
+    <div class="title-box">
+      <span>مهمان ما باشید</span>
+    </div>
+    
+    <div class="item-right">
+      <img src="/media/images/fff.svg" alt="" />
+      <form method="post" action="{% url 'otp_request' %}">
+        {% csrf_token %}
+          <div class="form-input">
+            <input type="text" placeholder="نام و نام خانوادگی" name="username" required>
+            <span><i class="fa fa-user"></i></span>
+          </div>
+          <div class="form-input">
+            <input type="text" placeholder="شماره موبایل:  0912000000 " name="mobile" maxlength="11" required>
+            <span><i class="fa fa-phone-square"></i></span>
+          </div>
+          <button type="submit" class="btn-dark">ورود/ثبت نام</button>
+      </form>
+    </div>
+    <div class="item-left">
+      <h2>باغ فردوس; جایی که تاریخ و هنر بهم گره میخورند</h2>
+      <div class="text">
+        <p>
+          در دل باغ تاریخی فردوس در تجریش، سینما باغ فردوس فقط یک سالن نمایش نیست؛بخشی از تجربه ای فرهنگی است که معماری
+          کهن،هنر هفتم و آرامش باغ را در کنار هم مینشاند.اینجا میتوانید فیلم ببینید ،در فضای باغ قدم بزنید و لحظه هایی متفاوت برای خود بسازید
+        </p>
+      </div>
+      <div class="text">
+        <p>
+         این تجربه در وب‌سایت نیز ادامه پیدا می‌کند: از مطالعه مقالات و تماشای گالری تصاویر تا آشنایی با مکان‌ها، ثبت خاطرات و شرکت در کارگاه‌های آموزشی. اگر به دنبال یک برنامه فرهنگی برای یک روز آرام هستید یا می‌خواهید بخشی از روایت باغ فردوس را از نزدیک ببینید، اینجا نقطه شروع شماست.
+        </p>
+      </div>
+      <div class="text">
+        <p>
+         مهمان ما باشید؛ بلیت خود را رزرو کنید، در رویدادها و کارگاه‌ها همراه شوید یا خاطره‌ای از بازدیدتان به یادگار بگذارید تا باغ فردوس در حافظه شهر زنده بماند.
+        </p>
+      </div>
+      <div class="text">
+        <ul>
+          <li>خرید سریع بلیط</li>
+          <li>رزرو آسان کارگاه ها</li>
+          <li>فضای آرام و دلنشین</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %} {% block title %} صفحه اصلی{% endblock %}

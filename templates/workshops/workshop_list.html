@@ -1,0 +1,57 @@
+{% extends "maintemplate.html" %} 
+{% load static %} 
+{% load mainapp_jalali %} 
+{%block title %}کارگاه‌های باغ فردوس{% endblock %} 
+{% block main_content %}
+<div class="workshop-page-container">
+  <h2 class="page-title">کارگاه‌ها و رویدادها</h2>
+
+  {% if messages %} {% for message in messages %}
+  <div class="alert {{ message.tags }}">{{ message }}</div>
+  {% endfor %} {% endif %}
+
+  <div class="workshop-grid">
+    {% for workshop in workshops %}
+    <div class="workshop-card">
+      <div class="workshop-header">
+        <h3>{{ workshop.Workshop_Title }}</h3>
+        <span
+          class="status-badge status-{{ workshop.Workshop_Status_Code_id }}"
+        >
+          {{ workshop.Workshop_Status_Code }}
+        </span>
+      </div>
+
+      <div class="workshop-body">
+        <p><strong>مدرس:</strong> {{ workshop.Instructor_Full_Name }}</p>
+        <p>
+          <strong>تاریخ برگزاری:</strong> {{
+          workshop.Workshop_Date_and_Time|jalali }}
+        </p>
+        <p><strong>مکان برگزاری:</strong> {{ workshop.Venue }}</p>
+        <p class="workshop-desc">{{ workshop.Description|truncatewords:20 }}</p>
+      </div>
+
+      <div class="workshop-footer">
+        <span class="workshop-views">
+          <i class="fa fa-eye"></i> بازدید: {{ workshop.Number_Of_Views }}
+        </span>
+
+        <form
+          method="post"
+          action="{% url 'add_to_cart' workshop.Workshop_Code %}"
+          class="add-to-cart-form"
+        >
+          {% csrf_token %}
+          <button type="submit" class="btn-workshop-cart">
+            <i class="fa fa-plus"></i> ثبت‌نام در کارگاه
+          </button>
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <p class="empty-msg">در حال حاضر کارگاهی ثبت نشده است.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

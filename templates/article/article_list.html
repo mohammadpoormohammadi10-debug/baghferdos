@@ -1,0 +1,54 @@
+{% extends "maintemplate.html" %} 
+{% load static %}
+{% load mainapp_jalali %} 
+{%block title %} 
+{% if category_title %} مقالات {{ category_title }} | باغ فردوس
+{% else %} مقالات باغ فردوس 
+{% endif %} 
+{% endblock %} 
+{% block main_content %}
+<div class="article-page-container">
+  <h2 class="page-title">
+    {% if category_title %} مقالات دسته «{{ category_title }}» 
+    {% else %} مقالات
+    و پژوهش‌ها {% endif %}
+  </h2>
+
+  {% if category_title %}
+  <div style="text-align: center; margin-bottom: 25px">
+    <a href="{% url 'article_list' %}" class="btn-read-more"
+      >مشاهده همه مقالات</a
+    >
+  </div>
+  {% endif %}
+
+  <div class="article-grid">
+    {% for article in articles %}
+    <div class="article-card">
+      {% if article.Main_Image %}
+      <img
+        src="{{ article.Main_Image.url }}"
+        alt="{{ article.Article_Title }}"
+        class="article-img"
+      />
+      {% endif %}
+      <div class="article-body">
+        <h3>{{ article.Article_Title }}</h3>
+        <p class="article-meta">
+          نویسنده: {{ article.Author_Code }} | تاریخ ثبت: {{article.Registration_Date|jalali }}
+        </p>
+        <p class="article-abstract">{{ article.Abstract|truncatewords:25 }}</p>
+        <a
+          href="{% url 'article_detail' article.Article_Code %}"
+          class="btn-read-more"
+        >
+          ادامه مطلب
+        </a>
+      </div>
+    </div>
+    {% empty %}
+    <p>هنوز مقاله‌ای ثبت نشده است.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

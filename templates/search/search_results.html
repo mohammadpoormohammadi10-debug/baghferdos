@@ -1,0 +1,107 @@
+{% extends "maintemplate.html" %}
+{% load static %}
+
+{% block title %}جستجو برای {{ query }} | باغ فردوس{% endblock %}
+
+{% block main_content %}
+<div class="search-page-container">
+
+    <div class="search-header">
+        <h2>نتایج جستجو</h2>
+        {% if query %}
+            <p>عبارت جستجو شده: <strong>«{{ query }}»</strong> — {{ total_results }} نتیجه پیدا شد.</p>
+        {% else %}
+            <p>لطفاً عبارتی برای جستجو در کادر بالا وارد کنید.</p>
+        {% endif %}
+    </div>
+
+    {% if query and total_results == 0 %}
+        <div class="no-results">
+            <p>هیچ نتیجه‌ای برای «{{ query }}» پیدا نشد. کلمات دیگری را امتحان کنید.</p>
+        </div>
+    {% endif %}
+
+
+    {% if articles %}
+    <section class="search-section">
+        <h3><i class="fa fa-file-text"></i> مقالات ({{ articles|length }})</h3>
+        <div class="search-grid">
+            {% for article in articles %}
+                <div class="search-card">
+                    {% if article.Main_Image %}
+                        <img src="{{ article.Main_Image.url }}" alt="{{ article.Article_Title }}">
+                    {% endif %}
+                    <div class="search-card-body">
+                        <h4>{{ article.Article_Title }}</h4>
+                        <p>{{ article.Abstract|truncatewords:20 }}</p>
+                        <a href="{% url 'article_list' %}" class="search-link">مشاهده در بخش مقالات</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+
+    {% if workshops %}
+    <section class="search-section">
+        <h3><i class="fa fa-cogs"></i> کارگاه‌ها ({{ workshops|length }})</h3>
+        <div class="search-grid">
+            {% for workshop in workshops %}
+                <div class="search-card">
+                    <div class="search-card-body">
+                        <h4>{{ workshop.Workshop_Title }}</h4>
+                        <p><strong>مدرس:</strong> {{ workshop.Instructor_Full_Name }}</p>
+                        <p>{{ workshop.Description|truncatewords:20 }}</p>
+                        <a href="{% url 'workshop_list' %}" class="search-link">مشاهده در بخش کارگاه‌ها</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+
+    {% if memories %}
+    <section class="search-section">
+        <h3><i class="fa fa-heart"></i> خاطرات ({{ memories|length }})</h3>
+        <div class="search-grid">
+            {% for memory in memories %}
+                <div class="search-card">
+                    {% if memory.Main_Image %}
+                        <img src="{{ memory.Main_Image.url }}" alt="خاطره">
+                    {% endif %}
+                    <div class="search-card-body">
+                        <h4>خاطره شماره {{ memory.Memory_Code }}</h4>
+                        <p>{{ memory.Memory_Text|truncatewords:25 }}</p>
+                        <a href="{% url 'memory_list' %}" class="search-link">مشاهده در بخش خاطرات</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+
+    {% if locations %}
+    <section class="search-section">
+        <h3><i class="fa fa-map-marker"></i> مکان‌ها ({{ locations|length }})</h3>
+        <div class="search-grid">
+            {% for location in locations %}
+                <div class="search-card">
+                    {% if location.Main_Photo %}
+                        <img src="{{ location.Main_Photo.url }}" alt="{{ location.Location_Title }}">
+                    {% endif %}
+                    <div class="search-card-body">
+                        <h4>{{ location.Location_Title }}</h4>
+                        <p>{{ location.Description|truncatewords:20 }}</p>
+                        <a href="/locations/" class="search-link">مشاهده بخش مکان‌ها</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+</div>
+{% endblock %}

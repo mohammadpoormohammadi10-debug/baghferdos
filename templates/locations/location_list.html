@@ -1,0 +1,44 @@
+{% extends "maintemplate.html" %}
+{% load static %}
+
+{% block title %}مکان‌های باغ فردوس{% endblock %}
+
+{% block main_content %}
+<div class="locations-page-container">
+    <h2 class="page-title">مکان‌ها و بخش‌های باغ فردوس</h2>
+
+    <div class="locations-grid">
+        {% for location in locations %}
+            <div class="location-card">
+                <div class="location-img-box">
+                    {% if location.Main_Photo %}
+                        <img src="{{ location.Main_Photo.url }}" alt="{{ location.Location_Title }}">
+                    {% else %}
+                        <img src="{% static 'images/placeholder.jpg' %}" alt="باغ فردوس">
+                    {% endif %}
+                </div>
+
+                <div class="location-body">
+                    <h3>{{ location.Location_Title }}</h3>
+                    <p class="location-desc">{{ location.Description|truncatewords:22 }}</p>
+
+                    <div class="location-meta">
+                        {% if location.Visit_Day %}
+                            <span><i class="fa fa-calendar"></i> روز بازدید: {{ location.Visit_Day }}</span>
+                        {% endif %}
+                        {% if location.Visit_Time %}
+                            <span><i class="fa fa-clock-o"></i> ساعت بازدید: {{ location.Visit_Time }}</span>
+                        {% endif %}
+                    </div>
+
+                    <a href="{% url 'location_detail' location.Location_Code %}" class="btn-read-more">
+                        مشاهده جزئیات و گالری
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <p class="empty-msg">هنوز مکانی ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

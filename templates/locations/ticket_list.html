@@ -1,0 +1,48 @@
+{% extends "maintemplate.html" %}
+{% load static %}
+
+{% block title %}خرید بلیط و بازدید{% endblock %}
+
+{% block main_content %}
+<div class="tickets-page-container">
+    <h2 class="page-title">خرید بلیط و رزرو بازدید</h2>
+    <p class="tickets-intro">
+        نوع بازدید و مکان موردنظر را انتخاب کنید تا قیمت بلیط را مشاهده کنید.
+    </p>
+
+    <div class="tickets-grid">
+        {% for ticket in tickets %}
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <h3>{{ ticket.Location_Code.Location_Title }}</h3>
+                    <span class="ticket-type">{{ ticket.Visitor_Type_Code.get_code_display }}</span>
+                </div>
+                <div class="ticket-body">
+                    <p class="ticket-price">
+                        <strong>{{ ticket.Price_per_Person }}</strong> تومان
+                        <span>به ازای هر نفر</span>
+                    </p>
+
+                    
+                    <form method="post" action="{% url 'add_ticket_to_cart' ticket.Ticket_Code %}" style="display:flex; gap:8px; align-items:center; justify-content:center; margin-bottom:12px;">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="1" min="1" style="width:60px; padding:6px; border:1px solid #ddd; border-radius:6px; text-align:center; font-family:inherit;">
+                        <button type="submit" class="btn-read-more" style="border:none; cursor:pointer; font-family:inherit;">
+                            + افزودن به سبد
+                        </button>
+                    </form>
+
+                    <a href="{% url 'location_detail' ticket.Location_Code.Location_Code %}" class="btn-read-more">
+                        مشاهده مکان
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="tickets-info-box">
+                <p>در حال حاضر فروش آنلاین بلیط فعال نیست. برای هماهنگی بازدید با شماره <strong>۰۲۱-۱۲۳۴۵۶۷۸</strong> تماس بگیرید.</p>
+                <a href="{% url 'locations_list' %}" class="btn-read-more">مشاهده مکان‌های باغ</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

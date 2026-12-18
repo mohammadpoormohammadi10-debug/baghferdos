@@ -1,0 +1,69 @@
+{% extends "maintemplate.html" %} 
+{% load static %} 
+{% load mainapp_jalali %} 
+{%block title %}{{ location.Location_Title }} | باغ فردوس{% endblock %} 
+{% block main_content %}
+<div class="location-detail-container">
+  <a href="{% url 'locations_list' %}" class="back-link">← بازگشت به لیست مکان‌ها</a>
+
+  <div class="location-detail-header">
+    <div class="location-detail-img">
+      {% if location.Main_Photo %}
+      <img
+        src="{{ location.Main_Photo.url }}"
+        alt="{{ location.Location_Title }}"
+      />
+      {% endif %}
+    </div>
+    <div class="location-detail-info">
+      <h1>{{ location.Location_Title }}</h1>
+      <p class="location-detail-desc">{{ location.Description }}</p>
+      <ul class="location-detail-meta">
+        {% if location.Visit_Day %}
+        <li>
+          <i class="fa fa-calendar"></i> <strong>روز بازدید:</strong> {{
+          location.Visit_Day|jalali }}
+        </li>
+        {% endif %} {% if location.Visit_Time %}
+        <li>
+          <i class="fa fa-clock-o"></i> <strong>ساعت بازدید:</strong> {{
+          location.Visit_Time }}
+        </li>
+        {% endif %}
+      </ul>
+      <a href="{% url 'ticket_list' %}" class="btn-buy-ticket"
+        >خرید بلیط / رزرو بازدید</a
+      >
+    </div>
+  </div>
+
+  {% if location.Rules_and_Regulations %}
+  <div class="location-rules-box">
+    <h3>قوانین و مقررات بازدید</h3>
+    <p>{{ location.Rules_and_Regulations|linebreaks }}</p>
+  </div>
+  {% endif %} {% if gallery_images %}
+  <div class="location-gallery-section">
+    <h3>گالری تصاویر و ویدیو {{ location.Location_Title }}</h3>
+    <div class="location-gallery-grid">
+      {% for img in gallery_images %}
+      <div class="gallery-item">
+        {% if img.Video_File %}
+        <video controls preload="metadata" class="gallery-video">
+          <source src="{{ img.Video_File.url }}" type="video/mp4" />
+        </video>
+        {% elif img.Image_File %}
+        <img
+          src="{{ img.Image_File.url }}"
+          alt="{{ img.Image_Name|default:location.Location_Title }}"
+        />
+        {% endif %} {% if img.Caption_Text %}
+        <span>{{ img.Caption_Text }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

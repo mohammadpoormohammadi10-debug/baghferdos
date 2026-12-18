@@ -1,0 +1,76 @@
+{% extends "maintemplate.html" %}
+{% load static %}
+
+{% block title %}ثبت خاطره جدید{% endblock %}
+
+{% block main_content %}
+<div class="auth-container">
+    <div class="auth-box">
+        <div class="auth-header">
+            <div class="auth-icon">
+                <i class="fa fa-pencil"></i>
+            </div>
+            <h2>ثبت خاطره جدید</h2>
+            <p>خاطره خود را بنویسید؛ پس از تایید مدیر در سایت نمایش داده می‌شود.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" class="auth-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="alert error">{{ form.non_field_errors.0 }}</div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="id_Title">عنوان خاطره</label>
+                {{ form.Title }}
+                {% if form.Title.errors %}
+                    <span class="field-error">{{ form.Title.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_Memory_Date">تاریخ خاطره (شمسی)</label>
+                {{ form.Memory_Date }}
+                {% if form.Memory_Date.errors %}
+                    <span class="field-error">{{ form.Memory_Date.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_Memory_Text">متن خاطره</label>
+                {{ form.Memory_Text }}
+                {% if form.Memory_Text.errors %}
+                    <span class="field-error">{{ form.Memory_Text.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_Main_Image">تصویر خاطره (اختیاری)</label>
+                {{ form.Main_Image }}
+                {% if form.Main_Image.errors %}
+                    <span class="field-error">{{ form.Main_Image.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_Video_File">فیلم خاطره (اختیاری)</label>
+                {{ form.Video_File }}
+                {% if form.Video_File.errors %}
+                    <span class="field-error">{{ form.Video_File.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn-auth">
+                <i class="fa fa-check"></i> ثبت خاطره
+            </button>
+            <a href="{% url 'memory_list' %}" class="btn-cancel">بازگشت به خاطرات</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

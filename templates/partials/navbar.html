@@ -1,0 +1,47 @@
+{% load static %}
+
+<nav class="main-menu" id="mainMenu">
+    <div class="main-content">
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز و بسته کردن منو">
+            <i class="fa fa-bars"></i>
+        </button>
+
+        <ul>
+            <li><a href="/">خانه</a></li>
+            <li><a href="{% url 'gallery_list' %}">گالری</a></li>
+            <li><a href="{% url 'workshop_list' %}">کارگاه‌ها</a></li>
+
+            <li class="has-dropdown">
+                <a href="{% url 'article_list' %}">
+                    مقالات <i class="fa fa-caret-down"></i>
+                </a>
+                <ul class="dropdown">
+                    {% for group in article_groups %}
+                        <li>
+                            <a href="{% url 'article_category' group.pk %}">{{ group }}</a>
+                        </li>
+                    {% empty %}
+                        <li><a href="{% url 'article_list' %}">همه مقالات</a></li>
+                    {% endfor %}
+                </ul>
+            </li>
+
+            <li class="has-dropdown">
+                <a href="{% url 'locations_list' %}">
+                    مکان‌ها <i class="fa fa-caret-down"></i>
+                </a>
+                <ul class="dropdown">
+                    <li><a href="{% url 'locations_list' %}">مکان‌های باغ</a></li>
+                    <li><a href="{% url 'ticket_list' %}">خرید بلیط</a></li>
+                    <li><a href="{% url 'location_map' %}">نقشه باغ فردوس</a></li>
+                    <li><a href="{% url 'gallery_list' %}">گالری تصاویر مکان‌ها</a></li>
+                </ul>
+            </li>
+
+            <li><a href="{% url 'memory_list' %}">خاطرات</a></li>
+            <li><a href="{% url 'about' %}">درباره ما</a></li>
+        </ul>
+
+    </div>
+</nav>

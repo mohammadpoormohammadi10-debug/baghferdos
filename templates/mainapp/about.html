@@ -1,0 +1,142 @@
+{% extends "maintemplate.html" %}
+{% load static %}
+
+{% block title %}درباره ما | باغ فردوس{% endblock %}
+
+{% block main_content %}
+<div class="about-page">
+    <section class="about-hero">
+        <span class="about-badge">درباره باغ فردوس</span>
+        <h1>تاریخ، هنر و خاطره در یک نگاه</h1>
+        <p>
+            باغ فردوس نگینی تاریخی در دل تجریش است که پیوندی زنده میان معماری اصیل ایرانی،
+            هنر هفتم و خاطرات مردم این سرزمین برقرار می‌کند.
+        </p>
+        <div class="about-hero-actions">
+            <a href="{% url 'article_list' %}" class="btn-about-primary">مطالعه مقالات</a>
+            <a href="{% url 'memory_list' %}" class="btn-about-outline">خواندن خاطرات</a>
+        </div>
+    </section>
+
+    <section class="about-stats">
+        <div class="stat-box">
+            <strong>+۱۵۰</strong>
+            <span>سال قدمت تاریخی</span>
+        </div>
+        <div class="stat-box">
+            <strong>۴</strong>
+            <span>بخش اصلی مجموعه</span>
+        </div>
+        <div class="stat-box">
+            <strong>+۱۰۰</strong>
+            <span>رویداد و کارگاه</span>
+        </div>
+        <div class="stat-box">
+            <strong>∞</strong>
+            <span>خاطره ماندگار</span>
+        </div>
+    </section>
+
+    <section class="about-story-grid">
+        <div class="about-story-text">
+            <h2>داستان باغ فردوس</h2>
+            <p>
+                باغ فردوس از یادگارهای دوره قاجار در شمال تهران است؛ عمارتی که پس از گذر سال‌ها،
+                امروز به عنوان موزه سینمای ایران شناخته می‌شود. این مجموعه تنها یک بنای تاریخی نیست،
+                بلکه فضایی فرهنگی برای برگزاری کارگاه‌ها، نمایشگاه‌ها، رویدادهای هنری و ثبت خاطرات
+                بازدیدکنندگان است.
+            </p>
+            <p>
+                ما در این وب‌سایت کوشیده‌ایم بخشی از این روایت زنده را در فضای مجازی بازتاب دهیم؛
+                از انتشار مقالات و پژوهش‌های تاریخی و سینمایی تا معرفی مکان‌های باغ، گالری تصاویر و
+                فراهم کردن بستری برای ثبت خاطرات شما.
+            </p>
+            <a href="{% url 'location_map' %}" class="btn-about-primary">مشاهده نقشه باغ</a>
+        </div>
+
+        <div class="about-feature-list">
+            <div class="about-feature-card">
+                <div class="feature-icon"><i class="fa fa-film"></i></div>
+                <div>
+                    <h3>موزه سینما</h3>
+                    <p>آشنایی با تاریخ سینمای ایران در عمارتی تاریخی و چشم‌نواز.</p>
+                </div>
+            </div>
+            <div class="about-feature-card">
+                <div class="feature-icon"><i class="fa fa-building"></i></div>
+                <div>
+                    <h3>معماری قاجاری</h3>
+                    <p>حفظ اصالت بنا، باغ‌آرایی و فضای دل‌نشین در قلب تجریش.</p>
+                </div>
+            </div>
+            <div class="about-feature-card">
+                <div class="feature-icon"><i class="fa fa-graduation-cap"></i></div>
+                <div>
+                    <h3>فرهنگ و آموزش</h3>
+                    <p>برگزاری کارگاه‌های تخصصی و انتشار مقالات آموزشی و پژوهشی.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-services">
+        <h2>ما در این سایت چه می‌کنیم؟</h2>
+        <div class="about-cards-grid">
+            <div class="about-card">
+                <i class="fa fa-file-text"></i>
+                <h3>مقالات و پژوهش‌ها</h3>
+                <p>دسترسی به مقالات آموزشی، علمی و پژوهشی درباره تاریخ باغ فردوس و سینمای ایران.</p>
+            </div>
+            <div class="about-card">
+                <i class="fa fa-cogs"></i>
+                <h3>کارگاه‌ها و رویدادها</h3>
+                <p>معرفی و مدیریت کارگاه‌های در حال برگزاری، برگزارشده و رویدادهای فرهنگی.</p>
+            </div>
+            <div class="about-card">
+                <i class="fa fa-heart"></i>
+                <h3>خاطرات بازدیدکنندگان</h3>
+                <p>ثبت و خواندن خاطرات مردم از بازدید این مکان تاریخی برای ماندگاری در حافظه جمعی.</p>
+            </div>
+            <div class="about-card">
+                <i class="fa fa-picture-o"></i>
+
+<h3>گالری و معرفی مکان‌ها</h3>
+                <p>مشاهده تصاویر باغ و آشنایی با بخش‌های مختلف عمارت و فضای سبز مجموعه.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-timeline">
+        <h2>مسیر همراهی با باغ فردوس</h2>
+        <div class="timeline-items">
+            <div class="timeline-item">
+                <span class="timeline-year">۱</span>
+                <h3>کشف تاریخ</h3>
+                <p>با مقالات و پژوهش‌ها، داستان باغ فردوس را از نزدیک بشناسید.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">۲</span>
+                <h3>تجربه حضور</h3>
+                <p>در کارگاه‌ها شرکت کنید و از گالری تصاویر و نقشه باغ دیدن کنید.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">۳</span>
+                <h3>ثبت خاطره</h3>
+                <p>خاطره خود را با عکس یا فیلم ثبت کنید تا در سایت ماندگار شود.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-cta">
+        <h2>مهمان ما باشید</h2>
+        <p>
+            از خواندن خاطرات دیگران لذت ببرید، در کارگاه‌ها شرکت کنید و اگر به باغ فردوس آمده‌اید،
+            تجربه خود را با ما به اشتراک بگذارید.
+        </p>
+        <div class="about-cta-buttons">
+            <a href="{% url 'article_list' %}" class="btn-about-primary">مطالعه مقالات</a>
+            <a href="{% url 'memory_list' %}" class="btn-about-outline">ثبت و خواندن خاطرات</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

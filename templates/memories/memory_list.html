@@ -1,0 +1,53 @@
+{% extends "maintemplate.html" %} 
+{% load static %} 
+{% load mainapp_jalali %} 
+{%block title %}خاطرات باغ فردوس{% endblock %} 
+{% block main_content %}
+<div class="memory-page-container">
+  <div class="memory-header-area">
+    <h2 class="page-title">خاطرات بازدیدکنندگان</h2>
+    {% if user.is_authenticated %}
+    <a href="{% url 'create_memory' %}" class="btn-add-memory">
+      <i class="fa fa-plus"></i> ثبت خاطره جدید
+    </a>
+    {% else %}
+    <p class="login-hint">
+      برای ثبت خاطره، ابتدا <a href="{% url 'login' %}">وارد شوید</a>.
+    </p>
+    {% endif %}
+  </div>
+
+  {% if messages %} {% for message in messages %}
+  <div class="alert {{ message.tags }}">{{ message }}</div>
+  {% endfor %} {% endif %}
+
+  <div class="memory-grid">
+    {% for memory in memories %}
+    <div class="memory-card">
+      <div class="memory-img-box">
+        {% if memory.Video_File %}
+        <video controls preload="metadata" class="memory-video">
+          <source src="{{ memory.Video_File.url }}" type="video/mp4" />
+        </video>
+        {% elif memory.Main_Image %}
+        <img src="{{ memory.Main_Image.url }}" alt="{{ memory.Title }}" />
+        {% endif %}
+      </div>
+      <div class="memory-body">
+        <div class="memory-meta-top">
+          <span><i class="fa fa-user"></i> {{ memory.User_Code }}</span>
+          <span
+            ><i class="fa fa-calendar"></i> {{ memory.Memory_Date|jalali
+            }}</span
+          >
+        </div>
+        <h3 class="memory-title">{{ memory.Title }}</h3>
+        <p class="memory-text">{{ memory.Memory_Text|truncatewords:30 }}</p>
+      </div>
+    </div>
+    {% empty %}
+    <p class="empty-msg">هنوز خاطره‌ای ثبت نشده است.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

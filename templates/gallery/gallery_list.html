@@ -1,0 +1,36 @@
+{% extends "maintemplate.html" %}
+{% load static %}
+{% load mainapp_jalali %}
+{% block title %}گالری تصاویر و ویدیو باغ فردوس{% endblock %}
+{% block main_content %}
+<div class="gallery-page-container">
+  <h2 class="page-title">گالری تصاویر و ویدیو</h2>
+
+  <div class="gallery-grid">
+    {% for img in images %}
+    <div class="gallery-card">
+      <div class="gallery-img-box">
+        {% if img.Video_File %}
+        <video controls preload="metadata" class="gallery-video">
+          <source src="{{ img.Video_File.url }}" type="video/mp4" />
+        </video>
+        {% elif img.Image_File %}
+        <img src="{{ img.Image_File.url }}" alt="{{ img.Image_Name|default:'تصویر باغ فردوس' }}" />
+        {% endif %}
+      </div>
+      <div class="gallery-info">
+        <h3>{{ img.Caption_Text|default:img.Image_Name|default:img.Video_Name|default:"گالری باغ فردوس" }}</h3>
+        <p class="gallery-meta">
+          مکان: {{ img.Location_Code.Location_Title }}
+          {% if img.Image_Name %} | نام تصویر: {{ img.Image_Name }}{% endif %}
+          {% if img.Video_Name %} | نام ویدیو: {{ img.Video_Name }}{% endif %}
+          {% if img.Date_of_Photography %} | تاریخ: {{ img.Date_of_Photography|jalali }}{% endif %}
+        </p>
+      </div>
+    </div>
+    {% empty %}
+    <p>هنوز تصویر یا ویدیویی در گالری ثبت نشده است.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

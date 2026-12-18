@@ -1,0 +1,104 @@
+{% extends "maintemplate.html" %} 
+{% load static %} 
+{% load mainapp_jalali %} 
+{%block title %}سبد خرید و ثبت‌نام{% endblock %} 
+{% block main_content %}
+<div class="cart-page-container">
+  <h2 class="page-title">سبد خرید و ثبت‌نام</h2>
+
+  {% if messages %} 
+  {% for message in messages %}
+  <div class="alert {{ message.tags }}">{{ message }}</div>
+  {% endfor %} 
+  {% endif %} 
+  {% if workshops or tickets %} 
+  {% if workshops %}
+  <h3 class="cart-section-title">کارگاه‌های انتخابی</h3>
+  <div class="cart-list">
+    {% for workshop in workshops %}
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <h3>{{ workshop.Workshop_Title }}</h3>
+        <p><strong>مدرس:</strong> {{ workshop.Instructor_Full_Name }}</p>
+        <p>
+          <strong>تاریخ برگزاری:</strong> {{
+          workshop.Workshop_Date_and_Time|jalali }}
+        </p>
+        <p><strong>مکان:</strong> {{ workshop.Venue }}</p>
+      </div>
+      <div class="cart-item-actions">
+        <span
+          class="status-badge status-{{ workshop.Workshop_Status_Code_id }}"
+        >
+          {{ workshop.Workshop_Status_Code }}
+        </span>
+        <a
+          href="{% url 'remove_from_cart' workshop.Workshop_Code %}"
+          class="btn-remove"
+        >
+          <i class="fa fa-trash"></i> حذف
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %} 
+  {% if tickets %}
+  <h3 class="cart-section-title">بلیط‌های انتخابی</h3>
+  <div class="cart-list">
+    {% for item in tickets %}
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <h3>
+          {{ item.ticket.Location_Code.Location_Title }} - {{
+          item.ticket.Visitor_Type_Code.get_code_display }}
+        </h3>
+        <p>
+          <strong>قیمت واحد:</strong> {{ item.ticket.Price_per_Person }} تومان
+        </p>
+        <p><strong>تعداد:</strong> {{ item.quantity }} نفر</p>
+        <p><strong>جمع این ردیف:</strong> {{ item.subtotal }} تومان</p>
+      </div>
+      <div class="cart-item-actions">
+        <a
+          href="{% url 'remove_ticket_from_cart' item.ticket.Ticket_Code %}"
+          class="btn-remove"
+        >
+          <i class="fa fa-trash"></i> حذف
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="cart-total-box">
+    <p>جمع کل بلیط‌ها: <strong>{{ tickets_total_price }} تومان</strong></p>
+  </div>
+  {% endif %}
+
+  <div class="cart-summary">
+    <div class="cart-buttons">
+      <a href="{% url 'clear_cart' %}" class="btn-clear">خالی کردن سبد</a>
+      <a href="#" class="btn-checkout">نهایی کردن خرید و ثبت‌نام</a>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty-cart">
+    <p>سبد خرید شما خالی است.</p>
+    <div
+      style="
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 15px;
+      "
+    >
+      <a href="{% url 'workshop_list' %}" class="btn-read-more"
+        >مشاهده کارگاه‌ها</a
+      >
+      <a href="{% url 'ticket_list' %}" class="btn-read-more">خرید بلیط</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

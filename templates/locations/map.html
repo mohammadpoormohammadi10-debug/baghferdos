@@ -1,0 +1,152 @@
+{% extends "maintemplate.html" %}
+{% load static %}
+
+{% block title %}نقشه باغ فردوس{% endblock %}
+
+{% block main_content %}
+<style>
+    .map-page {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 20px;
+        direction: rtl;
+    }
+
+    .map-header {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .map-header h2 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .map-header p {
+        color: #555;
+        line-height: 1.9;
+    }
+
+    .map-box {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        padding: 20px;
+        text-align: center;
+    }
+
+    .map-box img {
+        max-width: 100%;
+        border-radius: 10px;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .map-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+    }
+
+    .btn-map-download {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-map-pdf {
+        background: #e74c3c;
+        color: #fff !important;
+    }
+
+    .btn-map-pdf:hover {
+        background: #c0392b;
+        transform: translateY(-2px);
+    }
+
+    .btn-map-jpg {
+        background: #3498db;
+        color: #fff !important;
+    }
+
+    .btn-map-jpg:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+    }
+
+    .btn-map-locations {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.95rem;
+        background: #ecf0f1;
+        color: #2c3e50 !important;
+    }
+
+    .btn-map-locations:hover {
+        background: #d5dbdb;
+    }
+
+    .map-missing {
+        padding: 30px;
+        background: #fff7e6;
+        border: 1px solid #f5c26b;
+        border-radius: 10px;
+        color: #7a5a00;
+        line-height: 2;
+    }
+</style>
+
+<div class="map-page">
+    <div class="map-header">
+        <h2>نقشه داخلی باغ فردوس</h2>
+        <p>
+            در این بخش می‌توانید نقشه مسیرها و بخش‌های مختلف باغ را مشاهده کنید
+            و نسخه JPG یا PDF آن را دانلود نمایید.
+        </p>
+    </div>
+
+    <div class="map-box">
+        {% if map_exists %}
+            <img src="/media/maps/bagh_map.jpg" alt="نقشه داخلی باغ فردوس">
+
+            <div class="map-actions">
+                <a href="{% url 'download_map_jpg' %}" class="btn-map-download btn-map-jpg">
+                    <i class="fa fa-download"></i> دانلود نقشه (JPG)
+                </a>
+
+                <a href="{% url 'download_map_pdf' %}" class="btn-map-download btn-map-pdf">
+                    <i class="fa fa-file-pdf-o"></i> دانلود نقشه (PDF)
+                </a>
+
+                <a href="{% url 'locations_list' %}" class="btn-map-locations">
+                    <i class="fa fa-map-marker"></i> مشاهده مکان‌ها
+                </a>
+            </div>
+        {% else %}
+            <div class="map-missing">
+                فایل نقشه هنوز در مسیر <strong>media/maps/bagh_map.jpg</strong> قرار داده نشده است.
+                لطفاً تصویر نقشه را با همین نام در این پوشه کپی کنید.
+            </div>
+
+            <div class="map-actions">
+                <a href="{% url 'locations_list' %}" class="btn-map-locations">
+                    <i class="fa fa-map-marker"></i> مشاهده مکان‌ها
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

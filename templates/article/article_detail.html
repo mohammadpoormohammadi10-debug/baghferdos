@@ -1,0 +1,97 @@
+{% extends "maintemplate.html" %}
+{% load static %} 
+{% load mainapp_jalali %} 
+{%block title %}{{ article.Article_Title }} | باغ فردوس{% endblock %} 
+{% block main_content %}
+<div class="article-detail-container">
+  <a href="{% url 'article_list' %}" class="back-link">← بازگشت به مقالات</a>
+
+  <div class="article-detail-card">
+    <div class="article-detail-header">
+      <span class="article-category-badge"
+        >{{ article.Article_Category_Code }}</span
+      >
+      <h1>{{ article.Article_Title }}</h1>
+      <div class="article-detail-meta">
+        <span><i class="fa fa-user"></i> {{ article.Author_Code }}</span>
+        <span
+          ><i class="fa fa-calendar"></i> {{ article.Registration_Date|jalali
+          }}</span
+        >
+        <span><i class="fa fa-eye"></i> {{ article.View_Count }} بازدید</span>
+        {% if avg_rating %}
+        <span
+          ><i class="fa fa-star" style="color: #f39c12"></i> {{
+          avg_rating|floatformat:1 }} ({{ ratings_count }} امتیاز)</span
+        >
+        {% endif %}
+      </div>
+    </div>
+
+    {% if article.Main_Image %}
+    <div class="article-detail-cover">
+      <img
+        src="{{ article.Main_Image.url }}"
+        alt="{{ article.Article_Title }}"
+      />
+    </div>
+    {% endif %}
+
+    <div class="article-abstract-box">
+      <h3>چکیده</h3>
+      <p>{{ article.Abstract }}</p>
+    </div>
+
+    <div class="article-text">{{ article.Main_Article_Text|linebreaks }}</div>
+
+    {% if article.Keywords %}
+    <div class="article-keywords">
+      <strong>کلمات کلیدی:</strong>
+      {% for kw in article.Keywords.split %}
+      <span class="keyword-badge">{{ kw }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="article-actions">
+      {% if article.File_Name %}
+      <a
+        href="{{ article.File_Name.url }}"
+        class="btn-read-more"
+        target="_blank"
+      >
+        <i class="fa fa-file-pdf-o"></i> دانلود فایل PDF مقاله
+      </a>
+      {% endif %}
+      {% if article.References %}
+      <a href="{{ article.References }}" target="_blank" class="btn-read-more">
+        <i class="fa fa-link"></i> مشاهده منابع
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if related_articles %}
+  <div class="related-articles">
+    <h3>مقالات مرتبط</h3>
+    <div class="related-grid">
+      {% for item in related_articles %}
+      <div class="related-card">
+        {% if item.Main_Image %}
+        <img src="{{ item.Main_Image.url }}" alt="{{ item.Article_Title }}" />
+        {% endif %}
+        <div class="related-body">
+          <h4>{{ item.Article_Title }}</h4>
+          <a
+            href="{% url 'article_detail' item.Article_Code %}"
+            class="btn-read-more"
+            >مطالعه</a
+          >
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

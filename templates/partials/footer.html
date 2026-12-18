@@ -1,0 +1,63 @@
+{% load static %}
+
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-col about-col">
+            <img src="/media/images/footerlogo.svg" alt="فوتر لوگو باغ فردوس" class="footer-logo">
+            <p>باغ فردوس، گنجینه‌ای از تاریخ، فرهنگ و هنر ایران زمین. ما در اینجا بستری برای آشنایی با مقالات، کارگاه‌ها و ثبت خاطرات شما فراهم کرده‌ایم.</p>
+        </div>
+        <div class="footer-col links-col">
+            <h4>دسترسی سریع</h4>
+            <ul>
+                <li><a href="{% url 'index' %}">خانه</a></li>
+                <li><a href="{% url 'article_list' %}">مقالات</a></li>
+                <li><a href="{% url 'workshop_list' %}">کارگاه‌ها</a></li>
+                <li><a href="{% url 'gallery_list'%}">گالری تصاویر</a></li>
+                <li><a href="{% url 'memory_list' %}">خاطرات</a></li>
+                <li><a href="{% url 'locations_list' %}">مکان‌ها</a>
+            </ul>
+        </div>
+        <div class="footer-col contact-col">
+            <h4>اطلاعات تماس</h4>
+            <ul>
+                <li><i class="fa fa-map-marker"></i> تهران، خیابان ولیعصر، باغ فردوس</li>
+                <li>
+                    <i class="fa fa-phone"></i> 
+                    <a href="tel:+982112345678" class="contact-link" title="تماس مستقیم">۰۲۱-۱۲۳۴۵۶۷۸</a>
+                </li>
+                <li>
+                    <i class="fa fa-envelope"></i> 
+                    <a href="mailto:info@baghferdos.com" class="contact-link" title="ارسال ایمیل">info@baghferdos.com</a>
+                </li>
+            </ul>
+        </div>
+        <div class="footer-col social-col">
+            <h4>ما را دنبال کنید</h4>
+            <div class="social-icons">
+                <a href="https://instagram.com/your_id" target="_blank" class="social-btn instagram">
+                    <i class="fa fa-instagram"></i>
+                    <span class="tooltip">@my_instagram</span>
+                </a>
+                <a href="https://t.me/your_channel" target="_blank" class="social-btn telegram">
+                    <i class="fa fa-telegram"></i>
+                    <span class="tooltip">@my_telegram</span>
+                </a>
+                <a href="https://wa.me/989121234567" target="_blank" class="social-btn whatsapp">
+                    <i class="fa fa-whatsapp"></i>
+                    <span class="tooltip">واتساپ</span>
+                </a>
+                <a href="https://linkedin.com/in/your_profile" target="_blank" class="social-btn linkedin">
+                    <i class="fa fa-linkedin"></i>
+                    <span class="tooltip">لینکدین</span>
+                </a>
+            </div>
+            <div class="my-map">
+                <iframe  src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6472.016664979805!2d51.425699142861546!3d35.79972876198757!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1795716411418!5m2!1sen!2s" style="border:0;"allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>تمامی حقوق مادی و معنوی این وب‌سایت متعلق به <strong>باغ فردوس</strong> می‌باشد <span>&copy;</span> 2026</p>
+    </div>
+</footer>
