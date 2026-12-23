@@ -1,3 +1,4 @@
+import jdatetime
 from django.db import models
 from django.utils.text import slugify
 
@@ -10,7 +11,6 @@ class Location(models.Model):
     Main_Photo = models.ImageField(
         upload_to='locations/', blank=True, null=True, verbose_name="عکس اصلی"
     )
-
     Visit_Day = models.DateField(null=True, blank=True, verbose_name="روز بازدید")
     Visit_Time = models.TimeField(null=True, blank=True, verbose_name="ساعت بازدید")
     Rules_and_Regulations = models.TextField(verbose_name="قوانین و مقررات")
@@ -23,6 +23,12 @@ class Location(models.Model):
         if not self.slug and self.Location_Title:
             self.slug = slugify(self.Location_Title, allow_unicode=True)
         super().save(*args, **kwargs)
+
+    @property
+    def jalali_visit_day(self):
+        if self.Visit_Day:
+            return jdatetime.date.fromgregorian(date=self.Visit_Day).strftime('%Y/%m/%d')
+        return ''
 
     def __str__(self):
         return self.Location_Title
@@ -46,22 +52,16 @@ class Visitor(models.Model):
         verbose_name_plural = "بازدیدکنندگان"
 
     def __str__(self):
-        return f"{self.get_code_display()} (کد {self.code})" #type: ignore
+        return f"{self.get_code_display()} (کد {self.code})" #type:ignore
 
 
 class Ticket(models.Model):
     Ticket_Code = models.AutoField(primary_key=True, verbose_name="کد بلیت")
     Visitor_Type_Code = models.ForeignKey(
-        Visitor,
-        on_delete=models.PROTECT,
-        related_name='tickets',
-        verbose_name="کد نوع بازدیدکننده"
+        Visitor, on_delete=models.PROTECT, related_name='tickets', verbose_name="کد نوع بازدیدکننده"
     )
     Location_Code = models.ForeignKey(
-        Location,
-        on_delete=models.CASCADE,
-        related_name='tickets',
-        verbose_name="کد مکان"
+        Location, on_delete=models.CASCADE, related_name='tickets', verbose_name="کد مکان"
     )
     Price_per_Person = models.PositiveIntegerField(verbose_name="قیمت به ازای هر فرد")
 
@@ -71,8 +71,19 @@ class Ticket(models.Model):
         unique_together = ('Visitor_Type_Code', 'Location_Code')
 
     def __str__(self):
-        return (
-            f"{self.Location_Code.Location_Title} | "
-            f"{self.Visitor_Type_Code.get_code_display()} | " #type: ignore
-            f"{self.Price_per_Person} تومان"
-        )
+        return f"{self.Location_Code.Location_Title} | {self.Visitor_Type_Code.get_code_display()} | {self.Price_per_Person} تومان" #type:ignore
+
+
+class ParkMap(models.Model):
+    Title = models.CharField(max_length=120, default='نقشه داخلی باغ فردوس', verbose_name="عنوان نقشه")
+    Map_Image = models.ImageField(upload_to='maps/', verbose_name="تصویر نقشه (PNG/JPG)")
+    Description = models.TextField(blank=True, null=True, verbose_name="توضیحات")
+    Is_Active = models.BooleanField(default=True, verbose_name="فعال")
+    Uploaded_at = models.DateTimeField(auto_now_add=True, verbose_name="زمان آپلود")
+
+    class Meta:
+        verbose_name = "نقشه باغ"
+        verbose_name_plural = "نقشه‌های باغ"
+
+    def __str__(self):
+        return self.Title

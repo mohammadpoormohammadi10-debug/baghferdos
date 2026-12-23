@@ -13,8 +13,6 @@
                 <div class="location-img-box">
                     {% if location.Main_Photo %}
                         <img src="{{ location.Main_Photo.url }}" alt="{{ location.Location_Title }}">
-                    {% else %}
-                        <img src="{% static 'images/placeholder.jpg' %}" alt="باغ فردوس">
                     {% endif %}
                 </div>
 
@@ -23,11 +21,17 @@
                     <p class="location-desc">{{ location.Description|truncatewords:22 }}</p>
 
                     <div class="location-meta">
-                        {% if location.Visit_Day %}
-                            <span><i class="fa fa-calendar"></i> روز بازدید: {{ location.Visit_Day }}</span>
+                        {% if location.jalali_visit_day %}
+                            <span>
+                                <i class="fa fa-calendar"></i>
+                                روز بازدید: {{ location.jalali_visit_day }}
+                            </span>
                         {% endif %}
                         {% if location.Visit_Time %}
-                            <span><i class="fa fa-clock-o"></i> ساعت بازدید: {{ location.Visit_Time }}</span>
+                            <span>
+                                <i class="fa fa-clock-o"></i>
+                                ساعت بازدید: {{ location.Visit_Time|time:"H:i" }}
+                            </span>
                         {% endif %}
                     </div>
 

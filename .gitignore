@@ -12,7 +12,7 @@ db.mysql
 *.mysql
 
 
-media/
+/media/videos
 staticfiles/
 
 

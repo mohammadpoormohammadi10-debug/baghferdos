@@ -1,0 +1,156 @@
+.history-page {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    direction: rtl;
+}
+
+.history-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.history-header h1 {
+    color: #1e293b;
+    font-size: 1.9rem;
+    margin-bottom: 12px;
+}
+
+.history-header p {
+    color: #64748b;
+    line-height: 1.9;
+    font-size: 0.98rem;
+}
+
+.history-timeline {
+    position: relative;
+    padding-right: 25px;
+    border-right: 3px solid #dbeafe;
+}
+
+.history-item {
+    position: relative;
+    margin-bottom: 35px;
+    padding-right: 25px;
+}
+
+.history-item::before {
+    content: "";
+    position: absolute;
+    right: -33px;
+    top: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #2563eb;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 3px #bfdbfe;
+}
+
+.history-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.history-card {
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    border: 1px solid #eef2f7;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.history-img {
+    flex: 0 0 240px;
+    max-height: 220px;
+    overflow: hidden;
+}
+
+.history-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.history-body {
+    flex: 1;
+    padding: 18px 20px;
+}
+
+.history-body h3 {
+    color: #1e293b;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.history-body p {
+    color: #475569;
+    line-height: 2;
+    font-size: 0.93rem;
+    text-align: justify;
+    margin: 0;
+}
+
+.history-empty {
+    text-align: center;
+    padding: 40px;
+    background: #fff;
+    border-radius: 12px;
+    color: #777;
+}
+
+.history-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.btn-history-primary,
+.btn-history-outline {
+    padding: 11px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.btn-history-primary {
+    background: #2563eb;
+    color: #fff !important;
+}
+
+.btn-history-outline {
+    background: #fff;
+    color: #1e293b !important;
+    border: 2px solid #cbd5e1;
+}
+
+@media (max-width: 600px) {
+    .history-timeline {
+        padding-right: 15px;
+    }
+
+    .history-item {
+        padding-right: 12px;
+    }
+
+    .history-item::before {
+        right: -23px;
+    }
+
+    .history-img {
+        flex: 1 1 100%;
+        max-height: 180px;
+    }
+}

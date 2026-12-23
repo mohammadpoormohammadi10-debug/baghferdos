@@ -1,0 +1,43 @@
+{% extends "maintemplate.html" %}
+{% load static %}
+
+{% block title %}تاریخچه باغ فردوس{% endblock %}
+
+{% block main_content %}
+<div class="history-page">
+    <div class="history-header">
+        <h1>تاریخچه باغ فردوس</h1>
+        <p>سفر در زمان و آشنایی با پیشینه تاریخی عمارت و باغ فردوس در تجریش</p>
+    </div>
+
+    <div class="history-timeline">
+        {% for item in histories %}
+            <div class="history-item">
+                <div class="history-badge">
+                    {{ item.Period|default:"دوره تاریخی" }}
+                </div>
+                <div class="history-card">
+                    {% if item.Image %}
+                        <div class="history-img">
+                            <img src="{{ item.Image.url }}" alt="{{ item.Title }}">
+                        </div>
+                    {% endif %}
+                    <div class="history-body">
+                        <h3>{{ item.Title }}</h3>
+                        <p>{{ item.Description|linebreaks }}</p>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="history-empty">
+                <p>هنوز مطلبی برای تاریخچه باغ فردوس ثبت نشده است.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="history-actions">
+        <a href="{% url 'about' %}" class="btn-history-primary">درباره ما</a>
+        <a href="{% url 'location_map' %}" class="btn-history-outline">مشاهده نقشه باغ</a>
+    </div>
+</div>
+{% endblock %}

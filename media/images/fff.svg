@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<g fill="#e3f4f3"><circle cx="300" cy="300" r="250"/></g>
+<g stroke="#243b6b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<!-- museum -->
+<path d="M60 250L140 195L220 250Z" fill="#f6d58e"/><path d="M70 250H210V270H70ZM65 430H215V455H65Z" fill="#fff"/>
+<path d="M82 270h22v160H82zM129 270h22v160h-22zM176 270h22v160h-22z" fill="#fff"/>
+<!-- phone -->
+<rect x="285" y="80" width="205" height="420" rx="32" fill="#4a78d0"/><rect x="299" y="94" width="177" height="392" rx="20" fill="#fff"/><path d="M350 112h75" fill="none"/>
+<!-- clapperboard -->
+<rect x="325" y="190" width="125" height="85" rx="8" fill="#243b6b"/><path d="M322 160l123-22 6 28-123 22z" fill="#fff"/><path d="M350 156l20 24M385 149l20 25M420 143l19 25" fill="none"/>
+<!-- ticket -->
+<path d="M325 320h125v22a14 14 0 000 28v22H325v-22a14 14 0 000-28z" fill="#f28b82"/><path d="M415 328v56" stroke-dasharray="4 11" fill="none"/>
+<!-- woman -->
+<path d="M175 345Q135 230 210 215Q300 200 285 300L295 370Z" fill="#6b3f35"/>
+<path d="M145 540Q145 400 230 390Q315 400 315 540Z" fill="#20b2aa"/>
+<path d="M207 355h46v40q-23 25-46 0z" fill="#f7c3a8"/><ellipse cx="230" cy="305" rx="55" ry="65" fill="#f7c3a8"/>
+<path d="M175 290Q180 230 240 238Q282 245 286 294Q235 290 215 260Q205 285 175 290Z" fill="#6b3f35"/>
+<path d="M205 304q8-8 16 0M246 304q8-8 16 0M212 335q20 18 40 0" fill="none"/>
+<path d="M283 442L335 455L378 390L402 406L350 495L295 495Z" fill="#f7c3a8"/><path d="M384 392L398 362" stroke="#243b6b" stroke-width="22" fill="none"/><path d="M384 392L398 362" stroke="#f7c3a8" stroke-width="10" fill="none"/><path d="M270 425l30 12-5 68-25-5Z" fill="#20b2aa"/>
+<path d="M60 540H540" fill="none"/>
+</g>
+<g fill="none" stroke="#f28b82" stroke-width="5"><circle cx="150" cy="130" r="9"/><circle cx="530" cy="250" r="9"/></g>
+<g fill="#20b2aa"><circle cx="225" cy="160" r="6"/><circle cx="525" cy="410" r="6"/><circle cx="90" cy="360" r="5"/></g>
+</svg>

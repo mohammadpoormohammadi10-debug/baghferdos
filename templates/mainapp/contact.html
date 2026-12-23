@@ -1,0 +1,52 @@
+{% extends "maintemplate.html" %}
+{% load static %}
+
+{% block title %}تماس با ما | باغ فردوس{% endblock %}
+
+{% block main_content %}
+<div class="auth-container">
+    <div class="auth-box" style="max-width: 600px;">
+        <div class="auth-header">
+            <div class="auth-icon">
+                <i class="fa fa-envelope"></i>
+            </div>
+            <h2>تماس با ما</h2>
+            <p>پیغام خود را ارسال کنید تا در اسرع وقت پاسخ دهیم.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_Full_Name">نام و نام خانوادگی</label>
+                {{ contact_form.Full_Name }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_Email">آدرس ایمیل</label>
+                {{ contact_form.Email }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_Subject">موضوع پیغام</label>
+                {{ contact_form.Subject }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_Message_Text">متن پیغام</label>
+                {{ contact_form.Message_Text }}
+            </div>
+
+            <button type="submit" class="btn-auth">
+                <i class="fa fa-paper-plane"></i> ارسال پیغام
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

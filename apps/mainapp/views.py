@@ -1,16 +1,51 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+
 from apps.workshops.models import Workshop
 from apps.locations.models import Ticket
+from .forms import ContactForm
+from .models import Message, GardenHistory
 
 
 
 def index(request):
-    return render(request, 'mainapp/index.html')
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "پیغام شما با موفقیت ثبت شد و برای مدیر ارسال گردید.")
+            return redirect('/')
+        else:
+            messages.error(request, "لطفاً خطاهای فرم را بررسی کنید.")
+    else:
+        form = ContactForm()
+
+    return render(request, 'mainapp/index.html', {'contact_form': form})
+
+
+def contact(request):
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "پیغام شما با موفقیت ثبت شد. به زودی پاسخ داده می‌شود.")
+            return redirect('contact')
+        else:
+            messages.error(request, "لطفاً خطاهای فرم را بررسی کنید.")
+    else:
+        form = ContactForm()
+
+    return render(request, 'mainapp/contact.html', {'contact_form': form})
 
 
 def about(request):
     return render(request, 'mainapp/about.html')
+
+
+def history(request):
+    histories = GardenHistory.objects.filter(Is_Active=True)
+    return render(request, 'mainapp/history.html', {'histories': histories})
+
 
 
 def _get_cart(request):
@@ -44,6 +79,7 @@ def remove_from_cart(request, workshop_code):
     return redirect('cart_detail')
 
 
+
 def add_ticket_to_cart(request, ticket_code):
     ticket = get_object_or_404(Ticket, Ticket_Code=ticket_code)
     cart = _get_cart(request)
@@ -70,6 +106,7 @@ def remove_ticket_from_cart(request, ticket_code):
     cart['tickets'].pop(str(ticket_code), None)
     _save_cart(request, cart)
     return redirect('cart_detail')
+
 
 
 def cart_detail(request):

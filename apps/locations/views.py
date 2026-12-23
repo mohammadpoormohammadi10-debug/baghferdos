@@ -1,14 +1,18 @@
 import os
 import io
+
 from PIL import Image
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
+
 from django.conf import settings
 from django.shortcuts import render, get_object_or_404
 from django.http import FileResponse, Http404
-from .models import Location, Ticket
+
+from .models import Location, Ticket, ParkMap
 from apps.gallery.models import Locations_Image_Gallery
+
 
 
 def locations_list(request):
